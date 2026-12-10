@@ -46,7 +46,7 @@ type ContentRelationshipFieldWithData<
 		>
 }[Exclude<TCustomType[number], string>["id"]];
 
-type ContactDocumentDataSlicesSlice = never
+type ContactDocumentDataSlicesSlice = HeroSlice
 
 /**
  * Content for Contact documents
