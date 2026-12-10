@@ -274,6 +274,79 @@ type HeroSliceVariation = HeroSliceDefault
  */
 export type HeroSlice = prismic.SharedSlice<"hero", HeroSliceVariation>;
 
+/**
+ * Item in *SelectedWorks → Default → Primary → works*
+ */
+export interface SelectedWorksSliceDefaultPrimaryWorksItem {
+	/**
+	 * Title field in *SelectedWorks → Default → Primary → works*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Work title
+	 * - **API ID Path**: selected_works.default.primary.works[].title
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	title: prismic.KeyTextField;
+	
+	/**
+	 * Work link field in *SelectedWorks → Default → Primary → works*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: selected_works.default.primary.works[].work_link
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	work_link: prismic.LinkField<string, string, unknown, prismic.FieldState, never>;
+	
+	/**
+	 * Description field in *SelectedWorks → Default → Primary → works*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: selected_works.default.primary.works[].description
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	description: prismic.KeyTextField;
+}
+
+/**
+ * Primary content in *SelectedWorks → Default → Primary*
+ */
+export interface SelectedWorksSliceDefaultPrimary {
+	/**
+	 * works field in *SelectedWorks → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: selected_works.default.primary.works[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	works: prismic.GroupField<Simplify<SelectedWorksSliceDefaultPrimaryWorksItem>>;
+}
+
+/**
+ * Default variation for SelectedWorks Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SelectedWorksSliceDefault = prismic.SharedSliceVariation<"default", Simplify<SelectedWorksSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *SelectedWorks*
+ */
+type SelectedWorksSliceVariation = SelectedWorksSliceDefault
+
+/**
+ * SelectedWorks Shared Slice
+ *
+ * - **API ID**: `selected_works`
+ * - **Description**: SelectedWorks
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type SelectedWorksSlice = prismic.SharedSlice<"selected_works", SelectedWorksSliceVariation>;
+
 declare module "@prismicio/client" {
 	interface CreateClient {
 		(repositoryNameOrEndpoint: string, options?: prismic.ClientConfig): prismic.Client<AllDocumentTypes>;
@@ -303,7 +376,12 @@ declare module "@prismicio/client" {
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,
-			HeroSliceDefault
+			HeroSliceDefault,
+			SelectedWorksSlice,
+			SelectedWorksSliceDefaultPrimaryWorksItem,
+			SelectedWorksSliceDefaultPrimary,
+			SelectedWorksSliceVariation,
+			SelectedWorksSliceDefault
 		}
 	}
 }

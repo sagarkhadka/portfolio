@@ -2,8 +2,10 @@
 
 import About from "./About";
 import Hero from "./Hero";
+import SelectedWorks from "./SelectedWorks";
 
 export const components = {
 	about: About,
-	hero: Hero
+	hero: Hero,
+	selected_works: SelectedWorks
 };
