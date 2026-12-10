@@ -1,11 +1,17 @@
-import { createClient as baseCreateClient, type ClientConfig, type Route } from '@prismicio/client'
-import { enableAutoPreviews } from '@prismicio/next'
-import sm from './slicemachine.config.json'
+import {
+  createClient as baseCreateClient,
+  type ClientConfig,
+  type Route,
+} from "@prismicio/client";
+import { enableAutoPreviews } from "@prismicio/next";
 
 /**
  * The project's Prismic repository name.
  */
-export const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || sm.repositoryName
+export const repositoryName =
+  process.env.PRISMIC_REPOSITORY_NAME ||
+  process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT ||
+  "sagar-portfolio";
 
 /**
  * A list of Route Resolver objects that define how a document's `url` field is resolved.
@@ -13,7 +19,7 @@ export const repositoryName = process.env.NEXT_PUBLIC_PRISMIC_ENVIRONMENT || sm.
  * {@link https://prismic.io/docs/route-resolver#route-resolver}
  */
 // TODO: Update the routes array to match your project's route structure.
-const routes: Route[] = [{ type: 'home_page', path: '/' }]
+const routes: Route[] = [{ type: "home_page", path: "/" }];
 
 /**
  * Creates a Prismic client for the project's repository. The client is used to
@@ -22,16 +28,16 @@ const routes: Route[] = [{ type: 'home_page', path: '/' }]
  * @param config - Configuration for the Prismic client.
  */
 export const createClient = (config: ClientConfig = {}) => {
-	const client = baseCreateClient(repositoryName, {
-		routes,
-		fetchOptions:
-			process.env.NODE_ENV === 'production'
-				? { next: { tags: ['prismic'] }, cache: 'force-cache' }
-				: { next: { revalidate: 5 } },
-		...config,
-	})
+  const client = baseCreateClient(repositoryName, {
+    routes,
+    fetchOptions:
+      process.env.NODE_ENV === "production"
+        ? { next: { tags: ["prismic"] }, cache: "force-cache" }
+        : { next: { revalidate: 5 } },
+    ...config,
+  });
 
-	enableAutoPreviews({ client })
+  enableAutoPreviews({ client });
 
-	return client
-}
+  return client;
+};

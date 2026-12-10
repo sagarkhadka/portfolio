@@ -1,21 +1,21 @@
 {
   "format": "page",
   "id": "home_page",
-  "label": "Home Page",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {
             "hero": {
               "type": "SharedSlice"
+            },
+            "about": {
+              "type": "SharedSlice"
             }
           }
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO & Metadata": {
@@ -45,5 +45,8 @@
         "type": "Image"
       }
     }
-  }
+  },
+  "label": "Home Page",
+  "repeatable": false,
+  "status": true
 }

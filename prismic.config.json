@@ -1,0 +1,16 @@
+{
+  "repositoryName": "sagar-portfolio",
+  "libraries": [
+    "./slices"
+  ],
+  "routes": [
+    {
+      "type": "contact",
+      "path": "/contact"
+    },
+    {
+      "type": "home_page",
+      "path": "/home-page"
+    }
+  ]
+}

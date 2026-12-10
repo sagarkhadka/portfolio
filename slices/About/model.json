@@ -1,0 +1,29 @@
+{
+  "id": "about",
+  "name": "About",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "heading": {
+          "config": {
+            "label": "Heading"
+          },
+          "type": "Text"
+        },
+        "paragraph": {
+          "config": {
+            "label": "Paragraph"
+          },
+          "type": "Text"
+        }
+      },
+      "version": ""
+    }
+  ]
+}
