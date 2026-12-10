@@ -12,15 +12,6 @@
       "items": {},
       "name": "Default",
       "primary": {
-        "title": {
-          "config": {
-            "allowTargetBlank": true,
-            "label": "Title",
-            "placeholder": "",
-            "single": "heading1,heading2,strong,em"
-          },
-          "type": "StructuredText"
-        },
         "copy": {
           "config": {
             "allowTargetBlank": true,

@@ -106,7 +106,7 @@ interface ContactDocumentData {
  */
 export type ContactDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ContactDocumentData>, "contact", Lang>;
 
-type HomePageDocumentDataSlicesSlice = HeroSlice | AboutSlice | SelectedWorksSlice
+type HomePageDocumentDataSlicesSlice = HeroSlice | AboutSlice | SelectedWorksSlice | ExperienceSlice
 
 /**
  * Content for Home Page documents
@@ -217,19 +217,103 @@ type AboutSliceVariation = AboutSliceDefault
 export type AboutSlice = prismic.SharedSlice<"about", AboutSliceVariation>;
 
 /**
- * Primary content in *Hero → Default → Primary*
+ * Item in *Experience → Default → Primary → Experiences*
  */
-export interface HeroSliceDefaultPrimary {
+export interface ExperienceSliceDefaultPrimaryExperiencesItem {
 	/**
-	 * Title field in *Hero → Default → Primary*
+	 * Company Name field in *Experience → Default → Primary → Experiences*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.experiences[].company_name
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	company_name: prismic.KeyTextField;
+	
+	/**
+	 * Description field in *Experience → Default → Primary → Experiences*
 	 *
 	 * - **Field Type**: Rich Text
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: hero.default.primary.title
+	 * - **API ID Path**: experience.default.primary.experiences[].description
 	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
 	 */
-	title: prismic.RichTextField;
+	description: prismic.RichTextField;
 	
+	/**
+	 * Start date field in *Experience → Default → Primary → Experiences*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.experiences[].start_date
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	start_date: prismic.DateField;
+	
+	/**
+	 * End date field in *Experience → Default → Primary → Experiences*
+	 *
+	 * - **Field Type**: Date
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.experiences[].end_date
+	 * - **Documentation**: https://prismic.io/docs/fields/date
+	 */
+	end_date: prismic.DateField;
+	
+	/**
+	 * Current field in *Experience → Default → Primary → Experiences*
+	 *
+	 * - **Field Type**: Boolean
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: false
+	 * - **API ID Path**: experience.default.primary.experiences[].current
+	 * - **Documentation**: https://prismic.io/docs/fields/boolean
+	 */
+	current: prismic.BooleanField;
+}
+
+/**
+ * Primary content in *Experience → Default → Primary*
+ */
+export interface ExperienceSliceDefaultPrimary {
+	/**
+	 * Experiences field in *Experience → Default → Primary*
+	 *
+	 * - **Field Type**: Group
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.experiences[]
+	 * - **Documentation**: https://prismic.io/docs/fields/repeatable-group
+	 */
+	experiences: prismic.GroupField<Simplify<ExperienceSliceDefaultPrimaryExperiencesItem>>;
+}
+
+/**
+ * Default variation for Experience Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExperienceSliceDefault = prismic.SharedSliceVariation<"default", Simplify<ExperienceSliceDefaultPrimary>, never>;
+
+/**
+ * Slice variation for *Experience*
+ */
+type ExperienceSliceVariation = ExperienceSliceDefault
+
+/**
+ * Experience Shared Slice
+ *
+ * - **API ID**: `experience`
+ * - **Description**: Experience
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type ExperienceSlice = prismic.SharedSlice<"experience", ExperienceSliceVariation>;
+
+/**
+ * Primary content in *Hero → Default → Primary*
+ */
+export interface HeroSliceDefaultPrimary {
 	/**
 	 * Copy field in *Hero → Default → Primary*
 	 *
@@ -373,6 +457,11 @@ declare module "@prismicio/client" {
 			AboutSliceDefaultPrimary,
 			AboutSliceVariation,
 			AboutSliceDefault,
+			ExperienceSlice,
+			ExperienceSliceDefaultPrimaryExperiencesItem,
+			ExperienceSliceDefaultPrimary,
+			ExperienceSliceVariation,
+			ExperienceSliceDefault,
 			HeroSlice,
 			HeroSliceDefaultPrimary,
 			HeroSliceVariation,

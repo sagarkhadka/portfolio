@@ -1,0 +1,66 @@
+{
+  "description": "Experience",
+  "id": "experience",
+  "name": "Experience",
+  "type": "SharedSlice",
+  "variations": [
+    {
+      "description": "Default",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "",
+      "name": "Default",
+      "primary": {
+        "experiences": {
+          "config": {
+            "fields": {
+              "company_name": {
+                "config": {
+                  "label": "Company Name",
+                  "placeholder": ""
+                },
+                "type": "Text"
+              },
+              "description": {
+                "config": {
+                  "allowTargetBlank": true,
+                  "label": "Description",
+                  "multi": "paragraph,preformatted,strong,em,hyperlink,list-item,o-list-item",
+                  "placeholder": ""
+                },
+                "type": "StructuredText"
+              },
+              "start_date": {
+                "config": {
+                  "label": "Start date",
+                  "placeholder": ""
+                },
+                "type": "Date"
+              },
+              "end_date": {
+                "config": {
+                  "label": "End date",
+                  "placeholder": ""
+                },
+                "type": "Date"
+              },
+              "current": {
+                "config": {
+                  "default_value": false,
+                  "label": "Current",
+                  "placeholder_false": "false",
+                  "placeholder_true": "true"
+                },
+                "type": "Boolean"
+              }
+            },
+            "label": "Experiences",
+            "repeat": true
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    }
+  ]
+}

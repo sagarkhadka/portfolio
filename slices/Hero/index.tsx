@@ -17,13 +17,20 @@ const Hero: FC<HeroProps> = ({ slice }) => {
     <div
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="font-sans"
+      className="space-y-2"
     >
-      <h3 className="font-bold text-xl font-heading">About me</h3>
-      <PrismicRichText field={slice.primary.copy} />
-      {slice.primary.button.map((link) => (
+      <h3 className="font-bold text-xl font-heading text-gray-600">About me</h3>
+      <PrismicRichText
+        field={slice.primary.copy}
+        components={{
+          paragraph: ({ children }) => (
+            <p className="text-base font-sans text-gray-900">{children}</p>
+          ),
+        }}
+      />
+      {/*{slice.primary.button.map((link) => (
         <PrismicNextLink key={link.key} field={link} className={link.variant} />
-      ))}
+      ))}*/}
     </div>
   );
 };
