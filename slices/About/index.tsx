@@ -13,7 +13,7 @@ export type AboutProps = SliceComponentProps<Content.AboutSlice>;
  */
 const About: FC<AboutProps> = ({ slice }) => {
   return (
-    <Bounded
+    <div
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
     >
@@ -21,7 +21,7 @@ const About: FC<AboutProps> = ({ slice }) => {
         {slice.primary.heading}
       </h2>
       <p className="font-sans">{slice.primary.paragraph}</p>
-    </Bounded>
+    </div>
   );
 };
 
