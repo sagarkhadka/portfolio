@@ -11,6 +11,9 @@
             },
             "about": {
               "type": "SharedSlice"
+            },
+            "selected_works": {
+              "type": "SharedSlice"
             }
           }
         },

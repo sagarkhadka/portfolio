@@ -5,22 +5,26 @@ import { SliceComponentProps } from "@prismicio/react";
 /**
  * Props for `SelectedWorks`.
  */
-export type SelectedWorksProps = SliceComponentProps<Content.SelectedWorksSlice>;
+export type SelectedWorksProps =
+  SliceComponentProps<Content.SelectedWorksSlice>;
 
 /**
  * Component for "SelectedWorks" Slices.
  */
 const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
-	return (
-		<section
-			data-slice-type={slice.slice_type}
-			data-slice-variation={slice.variation}
-		>
-			Placeholder component for {slice.slice_type} (variation: {slice.variation}) slices.
-			<br />
-			<strong>You can edit this slice directly in your code editor.</strong>
-		</section>
-	)
+  console.log(slice.primary);
+
+  return (
+    <section
+      data-slice-type={slice.slice_type}
+      data-slice-variation={slice.variation}
+    >
+      Placeholder component for {slice.slice_type} (variation: {slice.variation}
+      ) slices.
+      <br />
+      <strong>You can edit this slice directly in your code editor.</strong>
+    </section>
+  );
 };
 
-export default SelectedWorks
+export default SelectedWorks;

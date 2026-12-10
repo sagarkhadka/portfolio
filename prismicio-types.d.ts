@@ -106,7 +106,7 @@ interface ContactDocumentData {
  */
 export type ContactDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<ContactDocumentData>, "contact", Lang>;
 
-type HomePageDocumentDataSlicesSlice = HeroSlice | AboutSlice
+type HomePageDocumentDataSlicesSlice = HeroSlice | AboutSlice | SelectedWorksSlice
 
 /**
  * Content for Home Page documents

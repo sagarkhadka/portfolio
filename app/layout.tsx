@@ -12,7 +12,7 @@ const manrope = Manrope({
 });
 
 const syne = Syne({
-  variable: "--font-serif",
+  variable: "--font-syne",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
