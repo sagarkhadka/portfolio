@@ -121,7 +121,18 @@ interface HomePageDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/slices
 	 */
-	slices: prismic.SliceZone<HomePageDocumentDataSlicesSlice>;/**
+	slices: prismic.SliceZone<HomePageDocumentDataSlicesSlice>;
+	
+	/**
+	 * Profile photo field in *Home Page*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: A portrait for the portfolio intro
+	 * - **API ID Path**: home_page.portrait
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	portrait: prismic.ImageField<never>;/**
 	 * Meta Title field in *Home Page*
 	 *
 	 * - **Field Type**: Text
@@ -270,6 +281,16 @@ export interface ExperienceSliceDefaultPrimaryExperiencesItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/boolean
 	 */
 	current: prismic.BooleanField;
+	
+	/**
+	 * Role field in *Experience → Default → Primary → Experiences*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Your role at this company
+	 * - **API ID Path**: experience.default.primary.experiences[].role
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	role: prismic.KeyTextField;
 }
 
 /**
@@ -391,6 +412,26 @@ export interface SelectedWorksSliceDefaultPrimaryWorksItem {
 	 * - **Documentation**: https://prismic.io/docs/fields/text
 	 */
 	description: prismic.KeyTextField;
+	
+	/**
+	 * Cover image field in *SelectedWorks → Default → Primary → works*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: A screenshot or preview image for this project
+	 * - **API ID Path**: selected_works.default.primary.works[].cover_image
+	 * - **Documentation**: https://prismic.io/docs/fields/image
+	 */
+	cover_image: prismic.ImageField<never>;
+	
+	/**
+	 * Tech stack field in *SelectedWorks → Default → Primary → works*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Comma-separated, e.g. Next.js, TypeScript
+	 * - **API ID Path**: selected_works.default.primary.works[].tech_stack
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	tech_stack: prismic.KeyTextField;
 }
 
 /**

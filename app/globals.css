@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #f5f6f2;
+  --foreground: #172522;
 }
 
 @theme inline {
@@ -21,4 +21,43 @@
 */
 body {
   font-family: var(--font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.portfolio-banner {
+  background:
+    radial-gradient(ellipse at 78% 120%, rgb(202 236 160 / 75%), transparent 38%),
+    repeating-linear-gradient(102deg, transparent 0 13px, rgb(255 255 255 / 18%) 14px 15px, transparent 16px 31px),
+    linear-gradient(125deg, #123d39 0%, #1a6658 52%, #80a86f 100%);
+}
+
+.portfolio-banner::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgb(255 255 255 / 22%), transparent 66%);
+  content: "";
+}
+
+.profile-monogram {
+  background: linear-gradient(145deg, #1a6658, #bbd883);
+}
+
+.project-art {
+  background-color: #e8eee5;
+  background-image:
+    radial-gradient(ellipse at 78% 22%, rgb(255 255 255 / 62%), transparent 26%),
+    linear-gradient(140deg, #d6e5cf, #a6c2a7 55%, #e5d7bd);
+}
+
+.project-art-1 {
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgb(255 255 255 / 65%), transparent 28%),
+    linear-gradient(140deg, #f1d9b7, #dba98d 56%, #b87772);
+}
+
+.project-art-2 {
+  background-image:
+    radial-gradient(ellipse at 80% 18%, rgb(255 255 255 / 60%), transparent 28%),
+    linear-gradient(140deg, #d9d6ef, #aaa6d0 56%, #7f86aa);
 }
