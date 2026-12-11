@@ -22,6 +22,13 @@
         },
         "fieldset": "Slice Zone",
         "type": "Slices"
+      },
+      "portrait": {
+        "config": {
+          "label": "Profile photo",
+          "placeholder": "A portrait for the portfolio intro"
+        },
+        "type": "Image"
       }
     },
     "SEO & Metadata": {

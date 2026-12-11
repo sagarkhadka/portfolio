@@ -52,6 +52,13 @@
                   "placeholder_true": "true"
                 },
                 "type": "Boolean"
+              },
+              "role": {
+                "config": {
+                  "label": "Role",
+                  "placeholder": "Your role at this company"
+                },
+                "type": "Text"
               }
             },
             "label": "Experiences",

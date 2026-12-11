@@ -38,6 +38,20 @@
                   "placeholder": ""
                 },
                 "type": "Text"
+              },
+              "cover_image": {
+                "config": {
+                  "label": "Cover image",
+                  "placeholder": "A screenshot or preview image for this project"
+                },
+                "type": "Image"
+              },
+              "tech_stack": {
+                "config": {
+                  "label": "Tech stack",
+                  "placeholder": "Comma-separated, e.g. Next.js, TypeScript"
+                },
+                "type": "Text"
               }
             },
             "label": "works",
