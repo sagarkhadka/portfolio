@@ -18,9 +18,9 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
     <div
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="rounded-xl border border-slate-200/80 bg-white p-5 font-sans shadow-[0_24px_70px_-48px_rgba(20,40,36,0.3)] md:p-6"
+      className="rounded-md border border-white/15 bg-[#171717] p-5 font-sans md:p-6"
     >
-      <h2 className="font-heading text-2xl font-semibold tracking-tight text-slate-900">
+      <h2 className="font-heading text-2xl font-semibold tracking-tight text-white">
         Selected works
       </h2>
 
@@ -32,7 +32,7 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
           ) => (
             <article
               key={`${title}-${index}`}
-              className="overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-emerald-200 hover:shadow-sm"
+              className="overflow-hidden rounded-md border border-white/15 bg-[#111] transition duration-200 hover:border-white/45"
             >
               <div
                 className={`project-art project-art-${index % 3} relative aspect-16/7 overflow-hidden`}
@@ -46,7 +46,7 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
                     className="object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-end justify-between p-5 text-emerald-950">
+                  <div className="absolute inset-0 flex items-end justify-between p-5 text-white">
                     <span className="font-heading text-6xl font-bold tracking-tighter opacity-80">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -68,7 +68,7 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
                       }
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-slate-900 underline-offset-4 hover:text-emerald-800 hover:underline"
+                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-white underline-offset-4 hover:underline"
                     >
                       {title}
                       <ArrowUpRight className="size-4" aria-hidden="true" />
@@ -76,19 +76,19 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
                   ) : (
                     <PrismicNextLink
                       field={work_link}
-                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-slate-900 underline-offset-4 hover:text-emerald-800 hover:underline"
+                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-white underline-offset-4 hover:underline"
                     >
                       {title}
                       <ArrowUpRight className="size-4" aria-hidden="true" />
                     </PrismicNextLink>
                   )
                 ) : (
-                  <h3 className="font-heading text-lg font-semibold text-slate-900">
+                  <h3 className="font-heading text-lg font-semibold text-white">
                     {title}
                   </h3>
                 )}
                 {isFilled.keyText(description) && (
-                  <p className="text-sm leading-6 text-slate-600">
+                  <p className="text-sm leading-6 text-white/65">
                     {description}
                   </p>
                 )}
@@ -104,7 +104,7 @@ const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
                       .map((technology) => (
                         <li
                           key={technology}
-                          className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-medium text-emerald-800"
+                          className="rounded-sm border border-white/15 px-2.5 py-1 text-[10px] font-medium text-white/65"
                         >
                           {technology}
                         </li>

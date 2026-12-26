@@ -15,12 +15,12 @@ const About: FC<AboutProps> = ({ slice }) => {
     <div
       data-slice-type={slice.slice_type}
       data-slice-variation={slice.variation}
-      className="rounded-xl border border-slate-200/80 bg-white p-5 font-sans shadow-[0_24px_70px_-48px_rgba(20,40,36,0.3)] md:p-6"
+      className="rounded-md border border-white/15 bg-[#171717] p-5 font-sans md:p-6"
     >
-      <h2 className="font-heading text-2xl font-semibold tracking-tight text-slate-900">
+      <h2 className="font-heading text-2xl font-semibold tracking-tight text-white">
         {slice.primary.heading}
       </h2>
-      <p className="mt-3 max-w-3xl leading-7 text-slate-600">
+      <p className="mt-3 max-w-3xl leading-7 text-white/65">
         {slice.primary.paragraph}
       </p>
     </div>

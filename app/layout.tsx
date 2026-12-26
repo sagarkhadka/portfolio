@@ -1,39 +1,52 @@
-import type { Metadata } from "next";
-import { Manrope, Syne } from "next/font/google";
-import { PrismicPreview } from "@prismicio/next";
-import { repositoryName } from "@/prismicio";
+import type { Metadata } from 'next'
+import { Great_Vibes, Syne, Manrope, Source_Serif_4 } from 'next/font/google'
+import { PrismicPreview } from '@prismicio/next'
+import { repositoryName } from '@/prismicio'
 
-import "./globals.css";
+import './globals.css'
 
 const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+	variable: '--font-manrope',
+	subsets: ['latin'],
+	weight: ['400', '500', '600', '700']
+})
 
 const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
+	variable: '--font-syne',
+	subsets: ['latin'],
+	weight: ['400', '500', '600', '700', '800']
+})
+
+const script = Great_Vibes({
+	variable: '--font-great-vibes',
+	subsets: ['latin'],
+	weight: '400'
+})
+
+const serif = Source_Serif_4({
+	variable: '--font-serif',
+	subsets: ['latin'],
+	weight: '400'
+})
 
 export const metadata: Metadata = {
-  title: "Sagar Khadka — Front-end Developer",
-  description:
-    "Design-minded front-end developer building thoughtful digital experiences.",
-};
+	title: 'Sagar Khadka — Front-end Developer',
+	description:
+		'Design-minded front-end developer building thoughtful digital experiences.'
+}
 
 export default function RootLayout({
-  children,
+	children
 }: Readonly<{
-  children: React.ReactNode;
+	children: React.ReactNode
 }>) {
-  return (
-    <html lang="en">
-      <body className={`${manrope.variable} ${syne.variable} antialiased`}>
-        {children}
-      </body>
-      <PrismicPreview repositoryName={repositoryName} />
-    </html>
-  );
+	return (
+		<html lang='en'>
+			<body
+				className={`${syne.variable} ${script.variable} ${serif.variable} ${manrope.variable} antialiased`}>
+				{children}
+			</body>
+			<PrismicPreview repositoryName={repositoryName} />
+		</html>
+	)
 }
