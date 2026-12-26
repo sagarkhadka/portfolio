@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Great_Vibes, Syne, Manrope, Source_Serif_4 } from 'next/font/google'
+import { Elsie, Great_Vibes, Syne, Manrope } from 'next/font/google'
 import { PrismicPreview } from '@prismicio/next'
 import { repositoryName } from '@/prismicio'
 import { Header } from '@/components/Header'
@@ -24,8 +24,8 @@ const script = Great_Vibes({
 	weight: '400'
 })
 
-const serif = Source_Serif_4({
-	variable: '--font-serif',
+const serif = Elsie({
+	variable: '--font-elsie',
 	subsets: ['latin'],
 	weight: '400'
 })

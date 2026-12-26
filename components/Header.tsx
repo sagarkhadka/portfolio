@@ -2,8 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 
 export function Header() {
 	return (
-		<header className='relative z-50 flex items-center justify-between bg-hero-background px-5 py-5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-hero-foreground sm:px-8 sm:py-6 sm:text-xs lg:px-12'>
-			<span className='text-white/60'>Sagar Khadka</span>
+		<header className='fixed right-5 top-5 z-50 font-sans text-xs font-semibold uppercase tracking-widest text-hero-foreground sm:right-8 sm:top-6'>
 			<nav aria-label='Main navigation' className='flex gap-5 sm:gap-8'>
 				<a className='transition-opacity hover:opacity-60' href='#work'>Work</a>
 				<a className='transition-opacity hover:opacity-60' href='#profile'>About</a>

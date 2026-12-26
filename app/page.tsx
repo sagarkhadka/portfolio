@@ -9,6 +9,7 @@ import { createClient } from '@/prismicio'
 import { components } from '@/slices'
 import { Bounded } from '@/components/Bounded'
 import { HeroSection } from '@/components/HeroSection'
+import Hero from '@/components/hero'
 
 const SOCIAL = [
 	{
@@ -36,7 +37,8 @@ export default async function Page() {
 	return (
 		<>
 			{/* <Preloader /> */}
-			<HeroSection />
+			{/* <HeroSection /> */}
+			<Hero />
 			<Bounded
 				as='main'
 				className='py-8 font-sans md:py-10'>
