@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Great_Vibes, Syne, Manrope, Source_Serif_4 } from 'next/font/google'
 import { PrismicPreview } from '@prismicio/next'
 import { repositoryName } from '@/prismicio'
+import { Header } from '@/components/Header'
 
 import './globals.css'
 
@@ -44,6 +45,7 @@ export default function RootLayout({
 		<html lang='en'>
 			<body
 				className={`${syne.variable} ${script.variable} ${serif.variable} ${manrope.variable} antialiased`}>
+				<Header />
 				{children}
 			</body>
 			<PrismicPreview repositoryName={repositoryName} />

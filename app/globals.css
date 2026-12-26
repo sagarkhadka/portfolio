@@ -1,17 +1,29 @@
 @import 'tailwindcss';
 
 :root {
-	--background: #111111;
-	--foreground: #f1f0ed;
+	--hero-background: #111111;
+	--hero-foreground: #f1f0ed;
+	--hero-cell: #f1f0ed;
+	--background: var(--hero-background);
+	--foreground: var(--hero-foreground);
 }
 
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
+	--color-hero-background: var(--hero-background);
+	--color-hero-foreground: var(--hero-foreground);
+	--color-hero-cell: var(--hero-cell);
 	--font-sans: var(--font-manrope);
 	--font-heading: var(--font-syne);
 	--font-serif: var(--font-source-serif-4);
 	--font-script: var(--font-great-vibes);
+}
+
+@layer components {
+	.hero-section {
+		min-height: min(48.75rem, 100svh);
+	}
 }
 
 /*@media (prefers-color-scheme: dark) {
