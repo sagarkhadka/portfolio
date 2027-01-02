@@ -1,30 +1,22 @@
-import { FC } from "react";
-import { Content } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
+import { type FC } from "react";
+import { type Content } from "@prismicio/client";
 
-/**
- * Props for `About`.
- */
-export type AboutProps = SliceComponentProps<Content.AboutSlice>;
+export type AboutProps = { slice: Content.AboutSlice };
 
-/**
- * Component for "About" Slices.
- */
-const About: FC<AboutProps> = ({ slice }) => {
-  return (
-    <div
-      data-slice-type={slice.slice_type}
-      data-slice-variation={slice.variation}
-      className="rounded-md border border-white/15 bg-[#171717] p-5 font-sans md:p-6"
-    >
-      <h2 className="font-heading text-2xl font-semibold tracking-tight text-white">
-        {slice.primary.heading}
-      </h2>
-      <p className="mt-3 max-w-3xl leading-7 text-white/65">
-        {slice.primary.paragraph}
-      </p>
+const About: FC<AboutProps> = ({ slice }) => (
+  <section
+    id="about"
+    aria-labelledby="about-heading"
+    className="portfolio-section"
+  >
+    <div className="section-kicker" data-reveal>
+      <h2 id="about-heading">01 · {slice.primary.heading || "ABOUT"}</h2>
+      <span>DESIGN & FRONTEND</span>
     </div>
-  );
-};
+    <p className="about-statement" data-scroll-fill>
+      {slice.primary.paragraph}
+    </p>
+  </section>
+);
 
 export default About;

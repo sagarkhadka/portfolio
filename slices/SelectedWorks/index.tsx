@@ -1,123 +1,77 @@
-import { FC } from "react";
+import { type FC } from "react";
 import { Content, isFilled } from "@prismicio/client";
-import { SliceComponentProps } from "@prismicio/react";
-import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
+import { PrismicNextLink } from "@prismicio/next";
 import { ArrowUpRight } from "lucide-react";
 
-/**
- * Props for `SelectedWorks`.
- */
-export type SelectedWorksProps =
-  SliceComponentProps<Content.SelectedWorksSlice>;
+export type SelectedWorksProps = { slice: Content.SelectedWorksSlice };
 
-/**
- * Component for "SelectedWorks" Slices.
- */
-const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => {
-  return (
-    <div
-      data-slice-type={slice.slice_type}
-      data-slice-variation={slice.variation}
-      className="rounded-md border border-white/15 bg-[#171717] p-5 font-sans md:p-6"
-    >
-      <h2 className="font-heading text-2xl font-semibold tracking-tight text-white">
-        Selected works
-      </h2>
-
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        {slice.primary.works.map(
-          (
-            { cover_image, description, tech_stack, title, work_link },
-            index,
-          ) => (
-            <article
-              key={`${title}-${index}`}
-              className="overflow-hidden rounded-md border border-white/15 bg-[#111] transition duration-200 hover:border-white/45"
-            >
-              <div
-                className={`project-art project-art-${index % 3} relative aspect-16/7 overflow-hidden`}
-              >
-                {isFilled.image(cover_image) ? (
-                  <PrismicNextImage
-                    field={cover_image}
-                    fallbackAlt=""
-                    fill
-                    sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="absolute inset-0 flex items-end justify-between p-5 text-white">
-                    <span className="font-heading text-6xl font-bold tracking-tighter opacity-80">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-[9px] font-semibold uppercase tracking-[0.2em]">
-                      Selected project
-                    </span>
-                    <span className="absolute -right-8 -top-10 size-40 rounded-full border-[22px] border-white/25" />
-                  </div>
-                )}
-              </div>
-              <div className="space-y-3 p-4">
-                {isFilled.link(work_link) ? (
-                  work_link.link_type === "Web" ? (
-                    <PrismicNextLink
-                      href={
-                        /^https?:\/\//i.test(work_link.url)
-                          ? work_link.url
-                          : `https://${work_link.url}`
-                      }
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-white underline-offset-4 hover:underline"
-                    >
-                      {title}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </PrismicNextLink>
-                  ) : (
-                    <PrismicNextLink
-                      field={work_link}
-                      className="inline-flex w-full items-center gap-1.5 font-heading text-lg font-semibold text-white underline-offset-4 hover:underline"
-                    >
-                      {title}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </PrismicNextLink>
-                  )
-                ) : (
-                  <h3 className="font-heading text-lg font-semibold text-white">
-                    {title}
-                  </h3>
-                )}
-                {isFilled.keyText(description) && (
-                  <p className="text-sm leading-6 text-white/65">
-                    {description}
-                  </p>
-                )}
-                {isFilled.keyText(tech_stack) && (
-                  <ul
-                    className="flex flex-wrap gap-2"
-                    aria-label="Technologies"
-                  >
-                    {tech_stack
-                      .split(",")
-                      .map((technology) => technology.trim())
-                      .filter(Boolean)
-                      .map((technology) => (
-                        <li
-                          key={technology}
-                          className="rounded-sm border border-white/15 px-2.5 py-1 text-[10px] font-medium text-white/65"
-                        >
-                          {technology}
-                        </li>
-                      ))}
-                  </ul>
-                )}
-              </div>
-            </article>
-          ),
-        )}
-      </div>
+const SelectedWorks: FC<SelectedWorksProps> = ({ slice }) => (
+  <section
+    id="work"
+    aria-labelledby="work-heading"
+    className="portfolio-section"
+  >
+    <div className="section-kicker" data-reveal>
+      <h2 id="work-heading">02 · SELECTED WORKS</h2>
+      <span>SELECT A PROJECT TO VISIT</span>
     </div>
-  );
-};
+    <div className="work-ledger" data-reveal-group>
+      {slice.primary.works.map(
+        ({ title, description, tech_stack, work_link }, index) => {
+          const content = (
+            <>
+              <span className="work-row-title">
+                <span className="row-index">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{title}</span>
+              </span>
+              <span className="work-row-description">{description}</span>
+              <span className="work-row-tech">{tech_stack}</span>
+              <ArrowUpRight className="work-row-arrow" aria-hidden="true" />
+            </>
+          );
+
+          const targetProps = {
+            target: "_blank",
+            rel: "noopener noreferrer",
+          };
+
+          return (
+            <div
+              className="work-row"
+              data-reveal-item
+              key={`${title}-${index}`}
+            >
+              {!isFilled.link(work_link) ? (
+                <div className="work-row-summary">{content}</div>
+              ) : work_link.link_type === "Web" ? (
+                <PrismicNextLink
+                  href={
+                    /^https?:\/\//i.test(work_link.url)
+                      ? work_link.url
+                      : `https://${work_link.url}`
+                  }
+                  {...targetProps}
+                  className="work-row-summary"
+                >
+                  {content}
+                </PrismicNextLink>
+              ) : (
+                <PrismicNextLink
+                  field={work_link}
+                  {...targetProps}
+                  className="work-row-summary"
+                >
+                  {content}
+                </PrismicNextLink>
+              )}
+            </div>
+          );
+        },
+      )}
+    </div>
+  </section>
+);
 
 export default SelectedWorks;

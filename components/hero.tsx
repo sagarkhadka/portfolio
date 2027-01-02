@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
+import Image from 'next/image'
 import { Pixelify_Sans } from 'next/font/google'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
@@ -10,6 +11,11 @@ import { SplitText } from 'gsap/SplitText'
 gsap.registerPlugin(useGSAP, SplitText, CustomEase)
 
 const pixelify = Pixelify_Sans({ subsets: ['latin'], weight: '400' })
+
+const setTheme = (theme: 'dark' | 'light') => {
+	document.documentElement.dataset.theme = theme
+	window.localStorage.setItem('portfolio-theme', theme)
+}
 
 const Hero = () => {
 	const root = useRef<HTMLDivElement>(null)
@@ -22,6 +28,11 @@ const Hero = () => {
 
 			const animate = contextSafe!(() => {
 				if (!name.current || !details.current) return
+
+				const savedTheme = window.localStorage.getItem('portfolio-theme')
+				if (savedTheme === 'light' || savedTheme === 'dark') {
+					document.documentElement.dataset.theme = savedTheme
+				}
 
 				const reducedMotion = window.matchMedia(
 					'(prefers-reduced-motion: reduce)'
@@ -47,14 +58,21 @@ const Hero = () => {
 					tag: 'span',
 					wordsClass: 'hero-word',
 					linesClass: 'hero-line',
+					ignore: '[data-theme-control]',
 					aria: 'auto'
 				})
+				const themeButtons = root.current?.querySelectorAll<HTMLElement>(
+					'[data-theme-control]'
+				)
 				gsap.set(root.current, {
 					scale: reducedMotion ? 1 : 0.75,
 					opacity: 1
 				})
 
-				if (reducedMotion) return
+				if (reducedMotion) {
+					gsap.set(themeButtons ?? [], { autoAlpha: 1, pointerEvents: 'auto' })
+					return
+				}
 				const customEase = CustomEase.create(
 					'custom',
 					'M0,0 C0.77,0 0.175,1 1,1'
@@ -101,6 +119,12 @@ const Hero = () => {
 						},
 						'<'
 					)
+					.to(themeButtons ?? [], {
+						autoAlpha: 1,
+						pointerEvents: 'auto',
+						duration: 0.35,
+						stagger: 0.1
+					})
 			})
 
 			document.fonts.ready.then(() => {
@@ -115,28 +139,52 @@ const Hero = () => {
 	)
 
 	return (
-		<section className='flex h-screen items-center justify-center'>
-			<div
-				ref={root}
-				className='wrapper p-6 opacity-0'>
+		<section id='top' className='flex h-screen items-center justify-center'>
+			<div ref={root} className='wrapper p-6 opacity-0'>
 				<div className='hero-title relative -translate-y-3 text-center'>
 					<h1 className='name font-serif pt-1 text-4xl uppercase leading-none tracking-tighter sm:text-6xl'>
-						<span
-							ref={name}
-							className='name block [&>.hero-line]:pt-1'>
+						<span ref={name} className='name block [&>.hero-line]:pt-1'>
 							<span className='font-script'>S</span>agar Khadk
 							<span className='font-script'>A</span>
 						</span>
-						<span
-							ref={details}
-							className='hidden'>
+						<span ref={details} className='hidden'>
 							YOUR FRIENDLY
 							<br />
 							NEIGHBOURHOOD
 							<br />
 							<span className={pixelify.className}>WEB DEVELOPER</span>
 							<br />
-							FROM NEPAL
+							<span className='hero-last-line'>
+								<button
+									data-theme-control
+									type='button'
+									aria-label='Switch to dark theme'
+									className='hero-theme-button'
+									onClick={() => setTheme('dark')}>
+									<Image
+										src='/nepal-moon.svg'
+										width={32}
+										height={32}
+										alt=''
+										className='hero-theme-icon'
+									/>
+								</button>
+								<span>FROM NEPAL</span>
+								<button
+									data-theme-control
+									type='button'
+									aria-label='Switch to light theme'
+									className='hero-theme-button'
+									onClick={() => setTheme('light')}>
+									<Image
+										src='/nepal-sun.svg'
+										width={32}
+										height={32}
+										alt=''
+										className='hero-theme-icon'
+									/>
+								</button>
+							</span>
 						</span>
 					</h1>
 				</div>

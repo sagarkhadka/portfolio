@@ -31,9 +31,9 @@ const serif = Elsie({
 })
 
 export const metadata: Metadata = {
-	title: 'Sagar Khadka — Front-end Developer',
+	title: 'Sagar Khadka — Web Developer',
 	description:
-		'Design-minded front-end developer building thoughtful digital experiences.'
+		'A design-focused web developer building thoughtful digital experiences.'
 }
 
 export default function RootLayout({
